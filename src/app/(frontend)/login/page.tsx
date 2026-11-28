@@ -40,21 +40,22 @@ export default async function LoginPage({
         <div>
           <h1>Take your seat.</h1>
           <p className="auth-field-lede">
-            Sign in to open your seating plan, resume a session, and see what the examiner wants next.
+            Sign in to ask a doubt, practise a chapter, or sit a mock test — and see exactly where
+            your marks went.
           </p>
         </div>
 
         <HairlinePlate tone="ink" />
 
-        <p className="auth-field-note">Class 9–10 · All boards · Sample questions labelled</p>
+        <p className="auth-field-note">Class 9–10 · CBSE · ICSE · UP Board · Sample questions labelled</p>
       </section>
 
       <section className="auth-panel">
         <div className="auth-panel-inner">
           <Link className="auth-back" href="/">
-            Back to the hall
+            Back to home
           </Link>
-          <h2>Open your roll.</h2>
+          <h2>Your study desk.</h2>
           <AuthForm initialMode={initialMode} />
           <p className="auth-legal">
             By continuing you agree that this is a study tool, not an official board or examination

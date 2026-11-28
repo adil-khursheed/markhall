@@ -15,6 +15,6 @@ test.describe('Frontend', () => {
 
     const heading = page.locator('h1').first()
 
-    await expect(heading).toHaveText('Every chapter has a seat. Take yours.')
+    await expect(heading).toHaveText('Ask any doubt. Get the answer, checked.')
   })
 })
