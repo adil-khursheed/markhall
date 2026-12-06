@@ -1,41 +1,55 @@
 {
-  "version": 1,
   "skills": {
     "hairline-adopt": {
-      "source": "lucasmarkes/hairline",
-      "sourceType": "github",
+      "computedHash": "d4edc63a5894714202043b8b591ad6ef568b1f9ec4f3e8ef003d0765cf55914f",
       "skillPath": "skills/hairline-adopt/SKILL.md",
-      "computedHash": "cd2a2f78693b81e495b878fdd88f054bfc6757b265f180eb9706c0adc27aa3f0"
+      "source": "lucasmarkes/hairline",
+      "sourceType": "github"
     },
     "hairline-create": {
-      "source": "lucasmarkes/hairline",
-      "sourceType": "github",
+      "computedHash": "e594dafa7ac7f2c02939ba7863b46ee4789375931bc53267dec8b2b029cea3a4",
       "skillPath": "skills/hairline-create/SKILL.md",
-      "computedHash": "4f65f4126b664736d040c4d6d0d2ce340441787887b90b8de40962ddf48ae74d"
+      "source": "lucasmarkes/hairline",
+      "sourceType": "github"
+    },
+    "hugeicons": {
+      "commit": "d6da3bbb86dab22c2a6659430cce2782f699a115",
+      "computedHash": "b029d0440180f3435eeb161ca82ac1100e42ea1ec1e4515bb7837d9207618f1a",
+      "skillPath": "skills/hugeicons/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
+    },
+    "hugeicons-migrate": {
+      "commit": "d6da3bbb86dab22c2a6659430cce2782f699a115",
+      "computedHash": "8676f0821615a492d2778b057bf2b61b9d86b4d282cff9e3cbbe588088471550",
+      "skillPath": "skills/hugeicons-migrate/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
     },
     "migrate-radix-to-base": {
-      "source": "shadcn/ui",
-      "sourceType": "github",
+      "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
       "skillPath": "skills/migrate-radix-to-base/SKILL.md",
-      "computedHash": "4fdc31bf287f674ba6bf91a648120f7b34cd7ef370f998f2cc116fed067789c5"
+      "source": "shadcn/ui",
+      "sourceType": "github"
     },
     "ponytail": {
-      "source": "dietrichgebert/ponytail",
-      "sourceType": "github",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
       "skillPath": "skills/ponytail/SKILL.md",
-      "computedHash": "9feedbe220d039ba30720217b3fce16214817063fb54a48843d89368c86554e9"
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
     },
     "shadcn": {
-      "source": "shadcn/ui",
-      "sourceType": "github",
+      "computedHash": "388962d16c7a4f13aaeee0d8f128e50a87df8553d42ef7988c39c0e1c74a40e8",
       "skillPath": "skills/shadcn/SKILL.md",
-      "computedHash": "7859e9a064940a1a0010c992b63e4633c4f5f39ed367a23c16f24029816b1703"
+      "source": "shadcn/ui",
+      "sourceType": "github"
     },
     "stageshow": {
-      "source": "benjitaylor/skills",
-      "sourceType": "github",
+      "computedHash": "729ef35de7f624ebd5e10b23c5a1108b22a7c0b0d3bad03dadf5ec518a7da981",
       "skillPath": "stageshow/SKILL.md",
-      "computedHash": "e61d752c729645bd4b96fb8dd6e31769aaaf0c4b409fd4bfc7ef8be79af84774"
+      "source": "benjitaylor/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

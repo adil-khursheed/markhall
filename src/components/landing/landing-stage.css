@@ -338,13 +338,14 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-height: 0;
-  padding-top: 10px;
+  overflow: hidden;
+  padding-top: 8px;
 }
 
 .ls-ask {
-  padding: 6px 9px 7px;
+  padding: 5px 9px 6px;
   border-left: 1px solid var(--ink);
   background: var(--paper);
 }
@@ -371,7 +372,7 @@
 .ls-answer {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .ls-step {
@@ -455,7 +456,11 @@
 }
 
 .ls-check-detail > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
   overflow: hidden;
+  padding-left: 22px;
 }
 
 .ls-check-detail[data-open] {
@@ -464,12 +469,12 @@
 
 .ls-check-detail p {
   margin: 0;
-  padding: 1px 0 1px 22px;
+  padding: 1px 0;
   color: var(--pencil);
   font-family: var(--font-condensed);
   font-size: 10.5px;
   letter-spacing: 0.02em;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .ls-composer {
@@ -477,9 +482,9 @@
   flex: none;
   align-items: center;
   justify-content: space-between;
-  height: 30px;
-  margin-top: 8px;
-  padding: 0 4px 0 8px;
+  height: 28px;
+  margin-top: auto;
+  padding: 0 3px 0 8px;
   border: 1px solid var(--ss-line);
   color: var(--pencil);
   font-size: 10.5px;
@@ -744,10 +749,11 @@
     color 0.3s ease;
 }
 
-.ls-review-foot .ss-swap {
+.ls-review-done {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .ls-review-foot[data-show] {

@@ -440,9 +440,9 @@ function ReviewStage() {
           <div className="ls-review-foot" data-show={s.approved || undefined}>
             <Swap id={s.approved ? 'done' : 'wait'}>
               {s.approved ? (
-                <>
+                <span className="ls-review-done">
                   <Icon name="check" size={12} /> Published to Class 10 · ICSE
-                </>
+                </span>
               ) : (
                 'Only reviewed questions reach practice.'
               )}
