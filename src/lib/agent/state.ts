@@ -90,6 +90,7 @@ export const TutorState = Annotation.Root({
   flagged: Annotation<boolean>(),
   images: Annotation<ImageAttachment[]>(),
   compare: Annotation<CompareResult | undefined>(),
+  screened: Annotation<boolean>({ reducer: (_prev, next) => next, default: () => false }),
 })
 
 export function profileOf(user: User): StudentProfile {

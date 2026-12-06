@@ -57,7 +57,9 @@ vi.mock('@/lib/ai/models', () => ({
     withStructuredOutput: (schema: { shape?: Record<string, unknown> }) => ({
       invoke: async () => {
         const shape = schema.shape ?? {}
-        if ('inScope' in shape) return mock.guard
+        if ('inScope' in shape) {
+          return 'intent' in shape ? { ...mock.guard, intent: mock.intent } : mock.guard
+        }
         if ('intent' in shape) return { intent: mock.intent }
         if ('kind' in shape) {
           // Vision schema in graph tests is replaced by the vision mock above.

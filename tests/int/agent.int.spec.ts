@@ -25,6 +25,7 @@ const mock = vi.hoisted(() => ({
   explain: '1. Add the numbers.\n\n2. The total is <<v:total>>.',
   unverified: '1. Use the formula carefully.\n\n2. The final value could not be machine-checked and needs review.',
   explainCalls: 0,
+  guardRouteCalls: 0,
 }))
 
 vi.mock('@/lib/ai/models', () => ({
@@ -32,7 +33,10 @@ vi.mock('@/lib/ai/models', () => ({
     withStructuredOutput: (schema: { shape?: Record<string, unknown> }) => ({
       invoke: async () => {
         const shape = schema.shape ?? {}
-        if ('inScope' in shape) return mock.guard
+        if ('inScope' in shape) {
+          mock.guardRouteCalls += 1
+          return 'intent' in shape ? { ...mock.guard, intent: mock.intent } : mock.guard
+        }
         if ('intent' in shape) return { intent: mock.intent }
         if ('plan' in shape) return { plan: 'compute', script: mock.script }
         throw new Error(`Unexpected schema for ${role}`)
@@ -129,6 +133,7 @@ describe('Phase 5 text doubt graph', () => {
     ]
     mock.questions = []
     mock.explainCalls = 0
+    mock.guardRouteCalls = 0
   })
 
   afterAll(async () => {
@@ -150,6 +155,7 @@ describe('Phase 5 text doubt graph', () => {
     })
 
     expect(result.mode).toBe('doubt')
+    expect(mock.guardRouteCalls).toBe(1)
     expect(result.computation.ok).toBe(true)
     expect(result.validation.ok).toBe(true)
     expect(result.content).toContain('5050')
