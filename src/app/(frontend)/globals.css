@@ -3319,27 +3319,27 @@ a.bg-primary,
   border-top: 1px solid var(--rule-strong);
 }
 
-.landing-faq details {
+.landing-faq-item {
   border-bottom: 1px solid var(--rule);
 }
 
-.landing-faq summary {
+.landing-faq-trigger {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
   font-size: 0.94rem;
   font-weight: 600;
-  list-style: none;
+  text-align: left;
   cursor: pointer;
 }
 
-.landing-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.landing-faq summary::after {
+.landing-faq-trigger::after {
   flex: none;
   width: 9px;
   height: 9px;
@@ -3347,18 +3347,22 @@ a.bg-primary,
   border-bottom: 1px solid var(--ink);
   content: '';
   transform: rotate(45deg) translateY(-2px);
-  transition: transform 160ms ease;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.landing-faq details[open] summary {
+.landing-faq-item[data-open] .landing-faq-trigger {
   padding-bottom: 8px;
 }
 
-.landing-faq details[open] summary::after {
+.landing-faq-item[data-open] .landing-faq-trigger::after {
   transform: rotate(225deg) translateY(-2px);
 }
 
-.landing-faq details p {
+.landing-faq-panel {
+  overflow: hidden;
+}
+
+.landing-faq-panel p {
   max-width: 64ch;
   margin: 0;
   padding: 0 0 16px;
@@ -3739,7 +3743,7 @@ a.bg-primary,
     animation: none;
   }
 
-  .landing-faq summary::after {
+  .landing-faq-trigger::after {
     transition: none;
   }
 }

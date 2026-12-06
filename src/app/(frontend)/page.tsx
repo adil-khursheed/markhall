@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 import { Wordmark } from '@/components/brand/Wordmark'
+import { FaqList } from '@/components/landing/FaqList'
 import { LandingStage, type LandingStageName } from '@/components/landing/LandingStage'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -497,14 +498,7 @@ export default function LandingPage() {
             <Link href="/login?mode=signup">Create an account</Link> and ask your own doubt.
           </p>
         </div>
-        <div className="landing-faq-list">
-          {faqs.map((faq) => (
-            <details key={faq.q}>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
+        <FaqList faqs={faqs} />
       </section>
 
       <section className="landing-cta">

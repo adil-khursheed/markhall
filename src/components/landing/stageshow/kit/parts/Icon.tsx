@@ -1,22 +1,83 @@
 import type { CSSProperties } from 'react'
+import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
+import {
+  ArchiveIcon,
+  ArrowDown01Icon,
+  ArrowRight01Icon,
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
+  Calendar01Icon,
+  Clock01Icon,
+  CreditCardIcon,
+  Delete02Icon,
+  DragDropVerticalIcon,
+  FaceIdIcon,
+  FavouriteIcon,
+  File01Icon,
+  Globe02Icon,
+  Home01Icon,
+  Mail01Icon,
+  MoreHorizontalIcon,
+  Notification01Icon,
+  PauseIcon,
+  PlayIcon,
+  PlusSignIcon,
+  Search01Icon,
+  SentIcon,
+  Settings01Icon,
+  SquareLock02Icon,
+  StarIcon,
+  Tick02Icon,
+  UserIcon,
+  Wifi01Icon,
+  Cancel01Icon,
+  ZapIcon,
+} from '@hugeicons/core-free-icons'
 import './Icon.css'
-import { Archive, ArrowRight, ArrowUpRight, Bell, Calendar, Check, ChevronDown, ChevronRight, Clock, CreditCard, Ellipsis, File, Globe, GripVertical, Heart, House, Lock, Mail, Pause, Play, Plus, ScanFace, Search, Send, Settings, Star, Trash2, User, Wifi, X, Zap } from 'lucide-react'
 
-// Glyphs come from lucide, one family at one construction, so a row of icons
-// shares a weight. Two card-specific drawings (a chip, contactless arcs) stay
-// hand-drawn because no set has them.
-const LUCIDE = {
-  check: Check, plus: Plus, close: X, 'chevron-right': ChevronRight, 'chevron-down': ChevronDown, search: Search, globe: Globe,
-  external: ArrowUpRight, clock: Clock, archive: Archive, trash: Trash2, more: Ellipsis, arrow: ArrowRight, file: File, user: User,
-  bell: Bell, card: CreditCard, bolt: Zap, lock: Lock, play: Play, pause: Pause, faceid: ScanFace, wifi: Wifi, heart: Heart,
-  star: Star, calendar: Calendar, mail: Mail, send: Send, home: House, gear: Settings, grip: GripVertical,
-} as const
+// Glyphs come from Hugeicons (Stroke Rounded), one family at one construction,
+// so a row of icons shares a weight. Two card-specific drawings (a chip,
+// contactless arcs) stay hand-drawn because no set has them.
+const HUGEICONS = {
+  check: Tick02Icon,
+  plus: PlusSignIcon,
+  close: Cancel01Icon,
+  'chevron-right': ArrowRight01Icon,
+  'chevron-down': ArrowDown01Icon,
+  search: Search01Icon,
+  globe: Globe02Icon,
+  external: ArrowUpRight01Icon,
+  clock: Clock01Icon,
+  archive: ArchiveIcon,
+  trash: Delete02Icon,
+  more: MoreHorizontalIcon,
+  arrow: ArrowRight02Icon,
+  file: File01Icon,
+  user: UserIcon,
+  bell: Notification01Icon,
+  card: CreditCardIcon,
+  bolt: ZapIcon,
+  lock: SquareLock02Icon,
+  play: PlayIcon,
+  pause: PauseIcon,
+  faceid: FaceIdIcon,
+  wifi: Wifi01Icon,
+  heart: FavouriteIcon,
+  star: StarIcon,
+  calendar: Calendar01Icon,
+  mail: Mail01Icon,
+  send: SentIcon,
+  home: Home01Icon,
+  gear: Settings01Icon,
+  grip: DragDropVerticalIcon,
+} satisfies Record<string, IconSvgElement>
+
 const DRAWN = {
   chip: 'M3.5 2.5h9a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12V4a1.5 1.5 0 0 1 1.5-1.5zM2 6h4M2 10h4M10 6h4M10 10h4M6 2.5v11M10 2.5v11M6 8h4',
   contactless: 'M6.8 6.2a2.5 2.5 0 0 1 0 3.6M8.5 4.5a5 5 0 0 1 0 7M10.3 2.7a7.5 7.5 0 0 1 0 10.6',
 } as const
-type LucideName = keyof typeof LUCIDE
-export type IconName = LucideName | keyof typeof DRAWN
+type HugeiconName = keyof typeof HUGEICONS
+export type IconName = HugeiconName | keyof typeof DRAWN
 
 // Solid versions, for small marks and tinted tiles where a thin outline goes
 // wiry. Cut-outs use the even-odd rule.
@@ -41,7 +102,7 @@ const FILLED: Partial<Record<IconName, string>> = {
 }
 
 /**
- * A small icon in currentColor, drawn by lucide at an absolute stroke so every
+ * A small icon in currentColor, drawn by Hugeicons at an absolute stroke so every
  * glyph in a row shares one weight. `filled` gives a solid glyph, which reads
  * better at 14px and under and inside tinted tiles. These cover basics only:
  * use the product's own icon pack for the rest.
@@ -49,9 +110,17 @@ const FILLED: Partial<Record<IconName, string>> = {
 export function Icon({ name, size = 16, stroke = 1.5, filled, className, style }: { name: IconName; size?: number; stroke?: number; filled?: boolean; className?: string; style?: CSSProperties }) {
   const solid = filled ? FILLED[name] : undefined
   const cls = `ss-icon${className ? ` ${className}` : ''}`
-  if (!solid && name in LUCIDE) {
-    const Glyph = LUCIDE[name as LucideName]
-    return <Glyph size={size} strokeWidth={stroke} absoluteStrokeWidth className={cls} style={style} aria-hidden />
+  if (!solid && name in HUGEICONS) {
+    return (
+      <HugeiconsIcon
+        icon={HUGEICONS[name as HugeiconName]}
+        size={size}
+        strokeWidth={stroke}
+        className={cls}
+        style={style}
+        aria-hidden
+      />
+    )
   }
   return (
     <svg viewBox="0 0 16 16" width={size} height={size} className={cls} style={style} aria-hidden>
